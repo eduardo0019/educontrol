@@ -1,0 +1,23 @@
+{
+ "$schema":"./node_modules/@angular/cli/lib/config/schema.json","version":1,
+ "newProjectRoot":"projects","projects":{"educontrol":{"projectType":"application","root":"","sourceRoot":"src",
+ "architect":{"build":{"builder":"@angular/build:application","options":{"outputPath":"dist/educontrol","index":"src/index.html","browser":"src/main.ts","polyfills":["zone.js"],"tsConfig":"tsconfig.app.json","assets":[],"styles":["src/styles.css"]},"configurations":{"production":{"optimization":true,"outputHashing":"all"}}},
+"serve": {
+  "builder": "@angular/build:dev-server",
+  "configurations": {
+    "production": {
+      "buildTarget": "educontrol:build:production"
+    },
+    "development": {
+      "buildTarget": "educontrol:build"
+    }
+  },
+  "defaultConfiguration": "development"
+}
+}
+}
+},
+"cli": {
+"analytics": "b2034b73-75cf-404b-a760-233a5808d7a5"
+}
+}

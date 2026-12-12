@@ -1,0 +1,12 @@
+require('dotenv').config();
+const express=require('express'), cors=require('cors'), helmet=require('helmet');
+const api=require('./routes/api.routes'), errors=require('./middleware/errors');
+const app=express();
+app.use(helmet());
+app.use(cors({origin:process.env.CLIENT_ORIGIN || 'http://localhost:4200'}));
+app.use(express.json({limit:'1mb'}));
+app.get('/api/health',(req,res)=>res.json({status:'ok',service:'EduControl API'}));
+app.use('/api',api);
+app.use(errors);
+const port=process.env.PORT||3000;
+app.listen(port,()=>console.log(`EduControl API ejecutándose en http://localhost:${port}`));

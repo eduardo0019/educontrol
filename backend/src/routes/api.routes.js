@@ -1,0 +1,11 @@
+const router = require('express').Router();
+const auth = require('../controllers/auth.controller');
+const resource = require('../controllers/resource.controller');
+const { authenticate } = require('../middleware/auth');
+router.post('/auth/login', auth.login);
+router.get('/auth/me', authenticate, auth.me);
+router.get('/:resource', authenticate, resource.list);
+router.post('/:resource', authenticate, resource.create);
+router.put('/:resource/:id', authenticate, resource.update);
+router.delete('/:resource/:id', authenticate, resource.remove);
+module.exports = router;
